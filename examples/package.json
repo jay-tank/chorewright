@@ -1,0 +1,10 @@
+{
+  "name": "chorewright-example",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "jest",
+    "ci": "npm run build && npm run tst",
+    "release": "npm run build && changeset publish"
+  }
+}

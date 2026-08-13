@@ -1,0 +1,24 @@
+# A deliberately broken Makefile showing every chorewright rule.
+# Run:  chorewright --dead --format make examples/Makefile.broken
+
+# CW001 — dependency cycle: build -> test -> build
+build: test
+	go build ./...
+
+test: build
+	go test ./...
+
+# CW002 — 'compil' is a typo; no such target and no such file
+release: compil
+	goreleaser release
+
+# CW003 — 'lint' and 'vet' have identical recipe bodies
+lint:
+	go vet ./...
+
+vet:
+	go vet ./...
+
+# CW004 (under --dead) — 'docs' is never referenced by another target
+docs:
+	mkdocs build

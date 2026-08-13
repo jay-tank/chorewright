@@ -1,0 +1,13 @@
+# A clean Makefile — chorewright exits 0.
+# Run:  chorewright --format make examples/Makefile.clean
+
+all: lint test build
+
+lint:
+	go vet ./...
+
+test: build
+	go test ./...
+
+build:
+	go build ./...
